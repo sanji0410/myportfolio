@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <!-- ===== CSS : used only for styling ===== -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        form {
+            background-color: white;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 8px;
+            background-color: green;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <!-- ===== HTML FORM : structure only ===== -->
+    <form id="studentForm">
+
+        <label>Full Name</label>
+        <input type="text" id="fullname">
+
+        <label>Email</label>
+        <input type="email" id="email">
+
+        <label>Phone Number</label>
+        <input type="number" id="phone">
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>Age</label>
+        <input type="number" id="age">
+
+        <label>Password</label>
+        <input type="password" id="password">
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirmpassword">
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- ===== JAVASCRIPT : logic + validation ===== -->
+    <script>
+        // 1. DOM: get the form using id
+        let form = document.getElementById("studentForm");
+
+        // 2. Event Listener: listen for form submit
+        form.addEventListener("submit", function (event) {
+
+            // Prevent page refresh on submit
+            event.preventDefault();
+
+            // Call validation function
+            validateForm();
+        });
+
+        // 3. Function: contains all validation logic
+        function validateForm() {
+
+            // Array to store error messages
+            let errors = [];
+
+            // DOM: get values entered by user
+            let name = document.getElementById("fullname").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone =document.getElementById("phone").value.trim();
+            let dob = document.getElementById("dob").value;
+            let age = document.getElementById("age").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmpassword").value;
+
+            // ===== STRING VALIDATION =====
+            if (name === "") {
+                errors.push("Name cannot be empty");
+            }
+
+            if (!email.includes("@")) {
+                errors.push("Enter a valid email");
+            }
+
+            // ===== NUMBER VALIDATION =====
+            if (phone.length !== 10 || isNaN(phone)) {
+                errors.push("Phone number must be 10 digits");
+            }
+
+            if (age <= 0 || isNaN(age)) {
+                errors.push("Enter a valid age");
+            }
+
+            // ===== DATE VALIDATION =====
+            let today = new Date();
+            let birthDate = new Date(dob);
+
+            if (birthDate > today) {
+                errors.push("Date of birth cannot be in future");
+            }
+
+            // ===== PASSWORD VALIDATION =====
+            if (password.length < 6) {
+                errors.push("Password must be at least 6 characters");
+            }
+
+            if (password !== confirmPassword) {
+                errors.push("Passwords do not match");
+            }
+
+            // ===== FINAL RESULT =====
+            if (errors.length > 0) {
+                // Show all errors together
+                alert(errors.join("\n"));
+            } else {
+                // If no errors
+                alert("Form submitted successfully");
+            }
+        }
+    </script>
+</body>
+</html>
